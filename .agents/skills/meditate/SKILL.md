@@ -1,75 +1,44 @@
 ---
 name: meditate
 description: >-
-  Audit and evolve the brain vault — prune outdated content, discover cross-cutting principles,
-  review skills for structural encoding opportunities. Triggers: "meditate", "audit the brain".
+  Audit and evolve the LCM vault and repository procedures through a deterministic drift check,
+  2-stage read-only Auditor/Reviewer pipeline, append-only archiving, and 3-tier trust boundaries.
 ---
 
-# Meditate
+# Meditate (LCM-Hardened Audit & Evolution)
 
-**Quality bar:** A note earns its place by being **high-signal** (Claude would reliably get this wrong without it), **high-frequency** (comes up in most sessions or most tasks of a type), or **high-impact** (getting it wrong causes significant damage or wasted work). Everything else is noise. A lean, precise brain outperforms a comprehensive but bloated one.
+Keep the vault lean, accurate, and contradiction-free without deleting evidence or weakening repository rules/gates.
 
 ## Process
 
-### 1. Build snapshots
+### Stage 0 — Deterministic Drift Pre-Check (Zero LLM Cost)
+Run `lcm doctor --repo <cwd>` first to detect deterministic drift (out-of-sync index, retired script references, forbidden external skill auto-install references, world-readable temp snapshot paths, destructive note-deletion instructions, unreadable sealed envelopes).
 
-```bash
-sh .agents/skills/meditate/scripts/snapshot.sh brain/ /tmp/brain-snapshot.md
-sh .agents/skills/meditate/scripts/snapshot.sh .agents/skills/ /tmp/skills-snapshot.md
-```
+### Stage 1 — Isolated Snapshots (`0700` Temp Directory Only)
+Generate a Scope-filtered logical-slug vault snapshot via `lcm vault snapshot --repo <cwd>`, plus a read-only view of repository `AGENTS.md`, `CLAUDE.md`, `.claude/hooks/`, and `.agents/skills/`.
 
-Files are delimited with `=== path/to/file.md ===` headers. Also locate the auto-memory directory (`~/.claude/projects/<project>/memory/`).
+### Stage 2 — Auditor (Read-Only Subagent, Blocking)
+Spawn a read-only subagent using `references/agents.md` (Auditor spec).
+Flags outdated, redundant, low-value, verbose, and orphaned vault notes, plus contradictions in `AGENTS.md`, `CLAUDE.md`, hooks, and skills.
 
-### 2. Auditor (blocking — its report feeds step 3)
+**Early-exit gate**: If Stage 0 + Auditor find fewer than 3 actionable items, skip Stage 3 and jump to Stage 4.
 
-Spawn `general-purpose` subagent. See `references/agents.md` for the full prompt spec. Inputs: brain snapshot, auto-memory path, CLAUDE.md path.
+### Stage 3 — Reviewer (Read-Only Subagent)
+Spawn one read-only subagent using `references/agents.md` (Reviewer spec) for:
+- **Synthesis**: missing `[[wikilinks]]`, principle tensions.
+- **Distillation**: genuinely independent principles evidenced by 2+ notes (MUST record `derived_from` source note IDs so `lcm vault purge` propagates).
+- **Skill / Rule Review**: structural enforcement opportunities and principle contradictions.
 
-Audits brain notes, CLAUDE.md, and auto-memory for staleness, redundancy, low-value content, verbosity, and orphans. Returns a categorized report.
+### Stage 4 — Apply Under 3-Tier Trust Boundary
+1. **Trust Tier 1 (Vault Internal — Allowed via `lcm vault`)**:
+   - Condense verbose notes or add `[[wikilinks]]` via `lcm vault write` (automatically archives previous version).
+   - Retire outdated/low-value/redundant notes via `lcm vault archive <slug> --reason "<why>"`. **NEVER use `rm`.**
+   - Distill 2+-evidenced principles via `lcm vault write principles/<slug> --kind principle --derived-from "<id1>,<id2>"`.
+   - Do NOT manually edit `index.md` (`lcm vault` regenerates it atomically).
+2. **Trust Tier 2 (Non-Security Repo Files — Patch Proposal Only)**:
+   - Emit unified diffs + verification commands into `proposals/meditate-YYYYMMDD-<slug>.md`. Apply only on explicit human approval in a dedicated branch.
+3. **Trust Tier 3 (Security / Privacy / Gates / Canon / Calibration — Adversarial Gate Required)**:
+   - Never self-apply. Emit proposal under `proposals/` marked `adversarial_review_required: true`; require a separate adversarial verifier agent + explicit human approval before applying.
 
-**Early-exit gate:** If the auditor finds fewer than 3 actionable items, skip step 3 and go directly to step 4.
-
-### 3. Reviewer (after auditor completes)
-
-Spawn one `general-purpose` subagent. See `references/agents.md` for the full prompt spec. Inputs: brain snapshot, skills snapshot, auditor report, `brain/principles.md`.
-
-Combines three concerns in a single pass:
-- **Synthesis**: Proposes missing wikilinks, flags principle tensions, suggests clarifications.
-- **Distillation**: Identifies recurring patterns that reveal unstated principles. New principles must be (1) independent, (2) evidenced by 2+ notes, (3) actionable.
-- **Skill review**: Cross-references skills against brain principles. Finds contradictions, missed structural enforcement, redundant instructions.
-
-### 4. Review reports
-
-Present the user with a consolidated summary. See `references/agents.md` for the report format.
-
-### 5. Route skill-specific learnings
-
-Check all reports for findings that belong in skill files, not `brain/`. Update the skill's SKILL.md or references/ directly. Read the skill first to avoid duplication.
-
-### 6. Apply changes
-
-Apply all changes directly. The user reviews the diff.
-
-- **Outdated notes**: Update or delete
-- **Redundant notes**: Merge into the stronger note, delete the weaker
-- **Low-value notes**: Delete
-- **Verbose notes**: Condense in place
-- **New connections**: Add `[[wikilinks]]`
-- **Tensions**: Reword to clarify boundaries
-- **New principles**: Only from the distillation section, only if genuinely independent. Write brain files and update `brain/principles.md`
-- **Merge principles**: Look for principles that are subsets or specific applications of each other — merge the narrower into the broader
-- **CLAUDE.md issues**: Rewrite or delete
-- **Stale memories**: Delete or rewrite
-
-### 7. Housekeep
-
-Update `brain/index.md` for any files added or removed.
-
-## Summary
-
-```
-## Meditate Summary
-- Pruned: [N notes deleted, M condensed, K merged]
-- Extracted: [N new principles, with one-line + evidence count each]
-- Skill review: [N findings, M applied]
-- Housekeep: [state files cleaned]
-```
+### Stage 5 — Cleanup & Summary
+Delete temporary `0700` snapshot directories and present the consolidated Meditate Summary.

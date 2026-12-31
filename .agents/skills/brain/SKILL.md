@@ -1,67 +1,40 @@
 ---
 name: brain
 description: >-
-  Read/write brain files (Obsidian vault at brain/). Use for any task that persists knowledge —
-  reflection, planning, or direct edits. Triggers: brain/ modifications, "add to brain".
+  Read and write durable project memory through the LCM-hardened Markdown vault CLI (`lcm vault`,
+  `lcm decision`, `lcm handoff`). Use for persisting knowledge, reflection, planning, or archiving.
 ---
 
-# Brain
+# Brain (LCM-Hardened Vault)
 
-Persistent memory across sessions. Obsidian vault at `brain/`.
-
-The brain is the foundation of the entire workflow — every agent, skill, and session reads it. Low-quality or speculative content degrades everything downstream. Before adding anything, ask: "Does this genuinely improve how the system operates?" If the answer isn't a clear yes, don't write it.
+Persistent per-repository memory stored outside the target repository and accessed strictly through logical slugs via `lcm vault` / `lcm decision` / `lcm handoff`.
 
 ## Before Writing
 
-Read `brain/index.md` first. Then read the relevant entrypoint for your topic:
+1. Run `lcm vault list` (or read the startup Vault Index) to check existing slugs.
+2. Read relevant notes via `lcm vault read <slug>` — never read raw `~/.lcm/vaults/` paths directly.
+3. For decisions, always inspect the current revision with `lcm decision check --key <key>` before replacing.
 
-- `brain/principles.md` for principle updates
+## Categories (Logical Slugs)
 
-For directories without a dedicated index file yet, scan nearby files directly and edit an existing note when possible.
+- `decisions/<key>` — active structured decisions (managed only via `lcm decision set/replace`)
+- `principles/<slug>` — durable engineering/design principles (<= 50 lines)
+- `codebase/<slug>` — project-specific knowledge, architecture, gotchas (<= 50 lines)
+- `plans/<slug>` — phased implementation plans
 
-## Structure
+## Rules
 
-```
-brain/
-├── index.md              <- root entry point, links to everything
-├── principles.md         <- index for principles/
-├── principles/           <- engineering and design principles
-├── codebase/             <- project-specific knowledge and gotchas
-└── plans/                <- feature plans
-```
-
-**Rules:**
-
-- One topic per file. `brain/codebase/deploy-gotchas.md`, not a mega-file.
-- Maintain existing index entrypoints: `brain/index.md`, `brain/principles.md`.
-- If you introduce a new top-level category, add an index-style entrypoint for it (links only, no inlined content).
-- `brain/index.md` is the root. Every brain file must be reachable from it.
-- File names: lowercase, hyphenated. `worktree-gotchas.md`.
-
-## Wikilinks
-
-Format: `[[section/file-name]]`. Resolution order: same directory, then relative path, then vault root. Heading anchors (`[[file#heading]]`) are stripped during resolution.
-
-## Writing Style
-
-- Bullets over prose. No preamble.
-- Plain markdown with `# Title`. No Obsidian frontmatter.
-- Keep notes under ~50 lines. Split if longer.
-
-## After Writing
-
-Update `brain/index.md` for any files you added or removed. Also update the relevant entrypoint when applicable. Keep indexes link-only and scannable.
+- One topic per slug. Lowercase ASCII slugs only (`^[a-z0-9][a-z0-9/_-]{0,79}$`).
+- Metadata frontmatter (`id`, `scope`, `origin_verified`, `refs`, `derived_from`) is generated and enforced by `lcm vault write` — never smuggle frontmatter headers inside note bodies.
+- Every write requires verifiable `--refs` (`git:<sha>`, `record:<id>#<loc>`, `session:<id>`, `note:<id>`).
+- Do NOT manually edit `index.md` — `lcm vault` regenerates it atomically on every mutation.
+- **MY-CONTEXT Firewall**: Never store counterparty-specific tone, personal stance, or client/employee private notes in LCM Vault; surface them to the human as MY-CONTEXT candidates only.
+- **Append-Only Maintenance**: Never delete notes with `rm`. Retire obsolete notes with `lcm vault archive <slug> --reason "<why>"`. True erasure is strictly human-triggered `lcm vault purge --id <id> --apply`.
 
 ## Durability Test
 
-Ask: "Would I include this in a prompt for a *different* task?"
-
-- **Yes** -> write to `brain/`. It's durable knowledge.
-- **No, it's plan-specific** -> update the plan's docs instead.
-- **No, it's a skill issue** -> update the skill file directly.
-- **No, it needs follow-up work** -> file a todo.
-
-## Maintenance
-
-- Delete outdated or subsumed notes.
-- Merge overlapping notes before adding new ones.
+Ask: "Would I include this for a *different* task in this repository?"
+- **Yes (technical/project knowledge)** → `lcm vault write codebase/<slug>`
+- **Yes (decision/policy)** → `lcm decision set` / `replace`
+- **No (counterparty / personal judgment)** → report as MY-CONTEXT candidate (do not store in LCM)
+- **No (structural/skill/rule improvement)** → write a patch proposal under `proposals/` (never edit repo rules/skills silently)
