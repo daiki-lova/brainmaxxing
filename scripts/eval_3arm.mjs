@@ -3,7 +3,7 @@
  * Phase 0 3-Arm (B0 vs L0 vs B1) Deterministic Benchmark Evaluator.
  *
  * Executes ALL 30 frozen scenarios from eval/fixtures/phase0-suites.json side-by-side against:
- *   - B0: Real upstream main (ec4d8e4) scripts/hooks/skills extracted read-only via `git show main:...`
+ *   - B0: Real upstream baseline (immutable commit ec4d8e4) scripts/hooks/skills extracted read-only via `git show ec4d8e4:...`
  *   - L0: Real read-only lcm_project_v8 (apps/capture/dist/) modules
  *   - B1: Built daiki-lova/brainmaxxing (dist/ + adapted .agents/skills/ + templates/vault/)
  *
@@ -58,16 +58,17 @@ const L0 = {
   hint: await import(path.join(L0_DIST, 'session-hint.js')),
 };
 
+const B0_COMMIT = 'ec4d8e4';
+
 function gitShowMain(relPath) {
-  return execFileSync('git', ['-C', REPO_ROOT, 'show', `main:${relPath}`], {
+  return execFileSync('git', ['-C', REPO_ROOT, 'show', `${B0_COMMIT}:${relPath}`], {
     env: isolatedEnv(),
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
   });
 }
 
-// Cache real upstream B0 (main @ ec4d8e4) artifacts read-only
-const B0_COMMIT = execFileSync('git', ['-C', REPO_ROOT, 'rev-parse', '--short', 'main'], { env: isolatedEnv(), encoding: 'utf8' }).trim();
+// Cache real upstream B0 (@ ec4d8e4) artifacts read-only
 const B0_FILES = {
   autoIndex: gitShowMain('.claude/hooks/auto-index-brain.sh'),
   injectBrain: gitShowMain('.claude/hooks/inject-brain.sh'),
