@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -210,4 +211,19 @@ test('hooks wiring is idempotent (preserves Codex trust position) and doctor det
 test('CLI rejects unknown flags fail-closed without writing 1 byte', async () => {
   const code = await runCli(['vault', 'purge', '--id', 'n_0123456789ab', '--dry-run']);
   assert.equal(code, 2);
+});
+
+test('CLI executes properly when invoked through a symlinked bin path', () => {
+  const base = mkTempDir('lcm-bin-link-');
+  try {
+    const cliAbs = path.resolve(import.meta.dirname, '..', 'dist', 'cli', 'main.js');
+    const sym = path.join(base, 'lcm-vault-link');
+    fs.symlinkSync(cliAbs, sym);
+    const out = execFileSync(process.execPath, [sym, '--help'], { encoding: 'utf8' });
+    const parsed = JSON.parse(out);
+    assert.equal(parsed.ok, true);
+    assert.ok(Array.isArray(parsed.commands) && parsed.commands.includes('doctor'));
+  } finally {
+    fs.rmSync(base, { recursive: true, force: true });
+  }
 });
