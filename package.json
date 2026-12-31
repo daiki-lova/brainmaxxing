@@ -1,0 +1,29 @@
+{
+  "name": "lcm-brainmaxxing",
+  "version": "0.8.0-alpha.0",
+  "description": "LCM-hardened Brainmaxxing: persistent Markdown vault + learning loop with deterministic security, scope, decision continuity, and multi-client hooks",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "bin": {
+    "lcm": "./dist/cli/main.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit --pretty false",
+    "test": "node scripts/run_tests.mjs",
+    "test:unit": "npm run build && node scripts/run_tests.mjs --only unit",
+    "test:redteam": "npm run build && node scripts/run_tests.mjs --only redteam",
+    "eval:3arm": "npm run build && node scripts/eval_3arm.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

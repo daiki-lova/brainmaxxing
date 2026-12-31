@@ -1,60 +1,57 @@
 ---
 name: reflect
 description: >-
-  Reflect on the conversation and update the brain. Use when wrapping up, after mistakes
-  or corrections, or when significant codebase knowledge was gained. Triggers: "reflect",
-  "remember this".
+  Reflect on the current session after mistakes, corrections, or key learnings and route them
+  through the 5-way LCM boundary (structural proposal, decision update, MY-CONTEXT firewall,
+  durable vault note, or skill/rule proposal).
 ---
 
 # Reflect
 
-Review the conversation and persist learnings — to `brain/`, to skill files, or as structural enforcement.
+Review the conversation and route learnings to the right layer without violating LCM security or append-only boundaries.
 
 ## Process
 
-1. **Read `brain/index.md`** to understand what notes already exist
-2. **Scan the conversation** for:
-   - Mistakes made and corrections received
-   - User preferences and workflow patterns
-   - Codebase knowledge gained (architecture, gotchas, patterns)
-   - Tool/library quirks discovered
-   - Decisions made and their rationale
-   - Friction in skill execution, orchestration, or delegation
-   - Repeated manual steps that could be automated or encoded
-3. **Skip** anything trivial or already captured in existing brain files
-4. **Route each learning** to the right destination (see Routing below)
-5. **Update `brain/index.md`** if any brain files were added or removed
+1. Check existing vault slugs via `lcm vault list` and active decisions via `lcm decision list`.
+2. Scan the conversation for user corrections, confirmed decisions, codebase gotchas, tool quirks, and recurring friction.
+3. Skip trivial one-offs or items already captured.
+4. Route each learning strictly in the priority order below.
 
-## Routing
+## 5-Way Routing (Priority Order)
 
-Not everything belongs in the brain. Route each learning to where it will have the most impact.
+### 1. Structural Enforcement Proposal (Highest Priority)
+Can this be enforced by a lint rule, type, runtime check, or test?
+- Do NOT silently edit security gates, hooks, or linters directly.
+- Write a concrete proposal with unified diff and verification command under `proposals/struct-YYYYMMDD-<slug>.md`.
+- Security/gate/canon proposals require independent adversarial verification + human approval before application.
 
-### Structural enforcement check
+### 2. Decision Set / Revision
+Did the user confirm or revise an architectural/project decision?
+- Check current revision via `lcm decision check --key <key>`.
+- Update via `lcm decision replace --key <key> --replaces <rev_id> --reason "<why>" --refs "<ref>"` (or `set` for a new key).
 
-Before routing a learning to `brain/`, ask: can this be a lint rule, script, metadata flag, or runtime check? If yes, encode it structurally and skip the brain note. See `brain/principles/encode-lessons-in-structure.md`.
+### 3. MY-CONTEXT Destination Firewall (Do NOT Write to LCM)
+Does the learning concern a specific counterparty, tone/politeness preference, email style, or private human stance?
+- **Never write it to LCM Vault.**
+- List it in the summary under `MY-CONTEXT Candidates (Not Stored in LCM)` for the human to manage in MY-CONTEXT.
 
-### Brain files (`brain/`)
+### 4. Durable Vault Note
+Project-specific knowledge, gotchas, or patterns useful in future tasks:
+- Write via `lcm vault write codebase/<slug> --kind codebase --refs "<ref>" --stdin`.
+- Keep under 50 lines, concise bullets, no raw secrets, no frontmatter smuggling.
+- Do NOT manually touch `index.md` (`lcm vault` regenerates it automatically).
 
-Codebase knowledge, principles, gotchas — anything that informs future sessions. This is the default destination. Use the `brain` skill for writing conventions.
+### 5. Skill / Repo Instruction Proposal
+Friction in a skill or `AGENTS.md`:
+- Emit a patch proposal under `proposals/skill-YYYYMMDD-<slug>.md` with exact diff and rationale. Never silently mutate repo skills or `AGENTS.md`.
 
-- One topic per file. File name = topic slug.
-- Group in directories with index files using `[[wikilinks]]`.
-- No inlined content in index files.
-
-### Skill improvements (`.agents/skills/<skill>/`)
-
-If a learning is about how a specific skill works — its process, prompts, or edge cases — update the skill directly.
-
-### Backlog items
-
-Follow-up work that can't be done during reflection — bugs, non-trivial rewrites, tooling gaps. File as a todo or backlog item.
-
-## Summary
+## Summary Format
 
 ```
 ## Reflect Summary
-- Brain: [files created/updated, one-line each]
-- Skills: [skill files modified, one-line each]
-- Structural: [rules/scripts/checks added]
-- Todos: [follow-up items filed]
+- Structural Proposals: [proposal paths, one-line each]
+- Decisions Updated: [key rev_id, one-line each]
+- Vault Notes: [slugs written/archived, one-line each]
+- Skill/Rule Proposals: [proposal paths, one-line each]
+- MY-CONTEXT Candidates (Not Stored): [items for human review]
 ```
