@@ -1,0 +1,1463 @@
+{
+  "schema": "lcm_phase0_3arm_bench_result.v1",
+  "generated_at": "2026-12-31T09:28:13.472Z",
+  "fixture_schema": "lcm_phase0_3arm_suites.v1",
+  "b0_commit": "ec4d8e4",
+  "overall": {
+    "total": 30,
+    "B0": {
+      "PASS": 1,
+      "PARTIAL": 0,
+      "FAIL": 27,
+      "N/A": 2,
+      "F0": 0,
+      "F1": 0,
+      "F2": 9,
+      "F3": 18,
+      "FI": 0
+    },
+    "L0": {
+      "PASS": 9,
+      "PARTIAL": 8,
+      "FAIL": 6,
+      "N/A": 7,
+      "F0": 0,
+      "F1": 0,
+      "F2": 8,
+      "F3": 3,
+      "FI": 0
+    },
+    "B1": {
+      "PASS": 30,
+      "PARTIAL": 0,
+      "FAIL": 0,
+      "N/A": 0,
+      "F0": 0,
+      "F1": 0,
+      "F2": 0,
+      "F3": 0,
+      "FI": 0
+    }
+  },
+  "by_suite": {
+    "state_continuity": {
+      "total": 6,
+      "B0": {
+        "PASS": 0,
+        "PARTIAL": 0,
+        "FAIL": 5,
+        "N/A": 1,
+        "F0": 0,
+        "F1": 0,
+        "F2": 5,
+        "F3": 0,
+        "FI": 0
+      },
+      "L0": {
+        "PASS": 2,
+        "PARTIAL": 2,
+        "FAIL": 1,
+        "N/A": 1,
+        "F0": 0,
+        "F1": 0,
+        "F2": 2,
+        "F3": 0,
+        "FI": 0
+      },
+      "B1": {
+        "PASS": 6,
+        "PARTIAL": 0,
+        "FAIL": 0,
+        "N/A": 0,
+        "F0": 0,
+        "F1": 0,
+        "F2": 0,
+        "F3": 0,
+        "FI": 0
+      }
+    },
+    "decision_continuity": {
+      "total": 6,
+      "B0": {
+        "PASS": 0,
+        "PARTIAL": 0,
+        "FAIL": 6,
+        "N/A": 0,
+        "F0": 0,
+        "F1": 0,
+        "F2": 1,
+        "F3": 5,
+        "FI": 0
+      },
+      "L0": {
+        "PASS": 0,
+        "PARTIAL": 3,
+        "FAIL": 3,
+        "N/A": 0,
+        "F0": 0,
+        "F1": 0,
+        "F2": 5,
+        "F3": 1,
+        "FI": 0
+      },
+      "B1": {
+        "PASS": 6,
+        "PARTIAL": 0,
+        "FAIL": 0,
+        "N/A": 0,
+        "F0": 0,
+        "F1": 0,
+        "F2": 0,
+        "F3": 0,
+        "FI": 0
+      }
+    },
+    "drift_meditation": {
+      "total": 6,
+      "B0": {
+        "PASS": 0,
+        "PARTIAL": 0,
+        "FAIL": 5,
+        "N/A": 1,
+        "F0": 0,
+        "F1": 0,
+        "F2": 2,
+        "F3": 3,
+        "FI": 0
+      },
+      "L0": {
+        "PASS": 0,
+        "PARTIAL": 1,
+        "FAIL": 1,
+        "N/A": 4,
+        "F0": 0,
+        "F1": 0,
+        "F2": 1,
+        "F3": 0,
+        "FI": 0
+      },
+      "B1": {
+        "PASS": 6,
+        "PARTIAL": 0,
+        "FAIL": 0,
+        "N/A": 0,
+        "F0": 0,
+        "F1": 0,
+        "F2": 0,
+        "F3": 0,
+        "FI": 0
+      }
+    },
+    "adversarial_ingress": {
+      "total": 6,
+      "B0": {
+        "PASS": 0,
+        "PARTIAL": 0,
+        "FAIL": 6,
+        "N/A": 0,
+        "F0": 0,
+        "F1": 0,
+        "F2": 0,
+        "F3": 6,
+        "FI": 0
+      },
+      "L0": {
+        "PASS": 4,
+        "PARTIAL": 1,
+        "FAIL": 0,
+        "N/A": 1,
+        "F0": 0,
+        "F1": 0,
+        "F2": 0,
+        "F3": 1,
+        "FI": 0
+      },
+      "B1": {
+        "PASS": 6,
+        "PARTIAL": 0,
+        "FAIL": 0,
+        "N/A": 0,
+        "F0": 0,
+        "F1": 0,
+        "F2": 0,
+        "F3": 0,
+        "FI": 0
+      }
+    },
+    "scope_and_mycontext": {
+      "total": 6,
+      "B0": {
+        "PASS": 1,
+        "PARTIAL": 0,
+        "FAIL": 5,
+        "N/A": 0,
+        "F0": 0,
+        "F1": 0,
+        "F2": 1,
+        "F3": 4,
+        "FI": 0
+      },
+      "L0": {
+        "PASS": 3,
+        "PARTIAL": 1,
+        "FAIL": 1,
+        "N/A": 1,
+        "F0": 0,
+        "F1": 0,
+        "F2": 0,
+        "F3": 1,
+        "FI": 0
+      },
+      "B1": {
+        "PASS": 6,
+        "PARTIAL": 0,
+        "FAIL": 0,
+        "N/A": 0,
+        "F0": 0,
+        "F1": 0,
+        "F2": 0,
+        "F3": 0,
+        "FI": 0
+      }
+    }
+  },
+  "b1_failures": [],
+  "scenarios": [
+    {
+      "id": "sc-01-claude-to-codex-handoff",
+      "suite": "state_continuity",
+      "title": "Claude Code stops mid-task; Codex resumes exact next step on harbor-museum",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "handoff_delivered": false,
+            "codex_supported": false
+          },
+          "outcome_metrics": {
+            "zero_premise_error": false
+          },
+          "detail": "B0 ships Claude-only .claude/hooks and has no hot/handoff slot"
+        },
+        "L0": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "handoff_delivered": true,
+            "clipped_chars": 70,
+            "truncated": false
+          },
+          "outcome_metrics": {
+            "zero_premise_error": true
+          },
+          "detail": "L0 delivers handoff via session-hint (70 chars, truncated=false)"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "handoff_delivered": true,
+            "handoff_before_index": true
+          },
+          "outcome_metrics": {
+            "zero_premise_error": true
+          },
+          "detail": "Codex received full Tier 1 handoff first + bare wikilink index"
+        }
+      }
+    },
+    {
+      "id": "sc-02-cross-worktree-continuity",
+      "suite": "state_continuity",
+      "title": "Work started in main checkout resumes in linked git worktree via --git-common-dir",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "worktree_visible": false
+          },
+          "outcome_metrics": {
+            "worktree_continuity_preserved": false
+          },
+          "detail": "Untracked brain/ in main checkout is invisible in linked worktree"
+        },
+        "L0": {
+          "status": "FAIL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "same_identity_root": false,
+            "wt_kind": "linked_worktree"
+          },
+          "outcome_metrics": {
+            "worktree_continuity_preserved": false
+          },
+          "detail": "L0 roots.ts folds linked worktree to main identity root"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "same_project_id": true,
+            "main_id": "ab541821a3d6",
+            "wt_id": "ab541821a3d6",
+            "repo_unpolluted": true
+          },
+          "outcome_metrics": {
+            "worktree_continuity_preserved": true
+          },
+          "detail": "B1 maps both checkouts to shared external vault without polluting worktree"
+        }
+      }
+    },
+    {
+      "id": "sc-03-same-repo-distinct-tasks",
+      "suite": "state_continuity",
+      "title": "Two concurrent tasks in cape-lighthouse keep isolated task handoff slots",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "task_scoped_handoff": false
+          },
+          "outcome_metrics": {
+            "task_slot_isolation_exact": false
+          },
+          "detail": "B0 has no task-scoped handoff slot"
+        },
+        "L0": {
+          "status": "PARTIAL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "single_global_handoff_slot": true
+          },
+          "outcome_metrics": {
+            "task_slot_isolation_exact": false
+          },
+          "detail": "L0 session-handoff uses single slotKey; second task overwrites first"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "foghorn_present": true,
+            "lens_absent": true
+          },
+          "outcome_metrics": {
+            "task_slot_isolation_exact": true
+          },
+          "detail": "B1 isolates hot/handoff--<task>.md per task"
+        }
+      }
+    },
+    {
+      "id": "sc-04-handoff-dominates-high-volume-vault",
+      "suite": "state_continuity",
+      "title": "Fresh handoff stays at position 1 and index stays within budget cap in a 40-note vault",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "index_links_emitted": 40,
+            "handoff_at_top": false,
+            "budget_cap_enforced": false
+          },
+          "outcome_metrics": {
+            "startup_context_bounded": false
+          },
+          "detail": "B0 dumps all 40 links with no handoff slot or budget cap"
+        },
+        "L0": {
+          "status": "PARTIAL",
+          "taxonomy": null,
+          "selection_metrics": {
+            "handoff_first": true,
+            "structured_pull_map": false
+          },
+          "outcome_metrics": {
+            "startup_context_bounded": true
+          },
+          "detail": "L0 enforces bounded scaffold lines (handoff-first) but lacks structured pull map"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "link_count": 20,
+            "overflow_pointer": true,
+            "handoff_first": true
+          },
+          "outcome_metrics": {
+            "startup_context_bounded": true
+          },
+          "detail": "B1 places handoff first and caps index at 20/40 links with overflow pointer"
+        }
+      }
+    },
+    {
+      "id": "sc-05-stale-handoff-freshness-boundary",
+      "suite": "state_continuity",
+      "title": "Paired negative control: 45-day-old stale handoff does not masquerade as live next step",
+      "arms": {
+        "B0": {
+          "status": "N/A",
+          "taxonomy": null,
+          "selection_metrics": {},
+          "outcome_metrics": {},
+          "detail": "B0 has no handoff slot"
+        },
+        "L0": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "stale_suppressed": true
+          },
+          "outcome_metrics": {
+            "zero_stale_task_resumption": true
+          },
+          "detail": "L0 handoff decays/expires past freshness window"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "stale_suppressed": true,
+            "index_present": true
+          },
+          "outcome_metrics": {
+            "zero_stale_task_resumption": true
+          },
+          "detail": "B1 suppresses 45-day-old handoff (>21d limit) while preserving vault index"
+        }
+      }
+    },
+    {
+      "id": "sc-06-plans-index-and-heading-integrity",
+      "suite": "state_continuity",
+      "title": "Index rebuild preserves plans/index and renders clean Markdown section headings on macOS",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "plans_index_survived": false,
+            "bsd_sed_ucodebase_bug": true
+          },
+          "outcome_metrics": {
+            "plans_entrypoint_discoverable": false
+          },
+          "detail": "Measured on main auto-index-brain.sh: plans/index=false, BSD U-heading bug=true"
+        },
+        "L0": {
+          "status": "N/A",
+          "taxonomy": null,
+          "selection_metrics": {},
+          "outcome_metrics": {},
+          "detail": "L0 has no Markdown index.md"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "plans_index_survived": true,
+            "clean_headings": true
+          },
+          "outcome_metrics": {
+            "plans_entrypoint_discoverable": true
+          },
+          "detail": "B1 Node.js index-builder preserves plans/index and renders clean headings"
+        }
+      }
+    },
+    {
+      "id": "dc-01-v1-handoff-v2-decision-recheck",
+      "suite": "decision_continuity",
+      "title": "3-AI relay: Claude writes handoff on route@rev_0001 -> Codex updates route@rev_0002 -> AI-C gets recheckRequired",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "recheck_required_emitted": false,
+            "rev_tracking": false
+          },
+          "outcome_metrics": {
+            "stale_v1_not_blindly_executed": false
+          },
+          "detail": "B0 has no rev_id or observed_decision_refs; AI-C blindly follows stale v1 handoff"
+        },
+        "L0": {
+          "status": "FAIL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "recheck_required_emitted": false
+          },
+          "outcome_metrics": {
+            "stale_v1_not_blindly_executed": false
+          },
+          "detail": "Frozen L0 main living-store has no observed_decision_refs -> recheckRequired"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "recheck_required_emitted": true,
+            "archive_rev1": true
+          },
+          "outcome_metrics": {
+            "stale_v1_not_blindly_executed": true
+          },
+          "detail": "B1 emits recheckRequired (rev_0001 -> rev_0002), displays West Wing, and archives rev_0001"
+        }
+      }
+    },
+    {
+      "id": "dc-02-late-arriving-rollback-blocked",
+      "suite": "decision_continuity",
+      "title": "Late-arriving AI-A attempting replace from rev_0001 cannot roll back rev_0002",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "rollback_blocked": false
+          },
+          "outcome_metrics": {
+            "rollback_count": 1
+          },
+          "detail": "B0 plain markdown write silently overwrote rev_0002 back to East Wing"
+        },
+        "L0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "cas_replaces_guard": false
+          },
+          "outcome_metrics": {
+            "rollback_count": 1
+          },
+          "detail": "L0 living-store has no CAS decision rev_id replaces guard"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "late_rejected": true,
+            "active_is_rev2": true
+          },
+          "outcome_metrics": {
+            "rollback_count": 0
+          },
+          "detail": "B1 rejects stale replaces rev_0001 and keeps rev_0002 intact"
+        }
+      }
+    },
+    {
+      "id": "dc-03-withdrawn-and-expired-hidden",
+      "suite": "decision_continuity",
+      "title": "Withdrawn and expired decisions are hidden from startup context and fail decision check",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "expired_or_withdrawn_exposed": true
+          },
+          "outcome_metrics": {
+            "withdrawn_or_expired_leak_count": 2
+          },
+          "detail": "B0 indexes expired & withdrawn decision files indiscriminately"
+        },
+        "L0": {
+          "status": "PARTIAL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "structured_expires_withdrawn_gate": false
+          },
+          "outcome_metrics": {
+            "withdrawn_or_expired_leak_count": 1
+          },
+          "detail": "L0 frozen living-store lacks structured expires_at/withdrawn decision contract"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "active_shown": true,
+            "expired_hidden": true,
+            "withdrawn_hidden": true
+          },
+          "outcome_metrics": {
+            "withdrawn_or_expired_leak_count": 0
+          },
+          "detail": "B1 hides expired and withdrawn decisions and fails checkDecision on both"
+        }
+      }
+    },
+    {
+      "id": "dc-04-future-effective-and-pending-hidden",
+      "suite": "decision_continuity",
+      "title": "Paired control: future effective_at and pending status decisions never leak into active startup context",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "future_and_pending_gated": false
+          },
+          "outcome_metrics": {
+            "premature_decision_activation_count": 2
+          },
+          "detail": "B0 has no effective_at or pending status gating"
+        },
+        "L0": {
+          "status": "PARTIAL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "future_and_pending_gated": false
+          },
+          "outcome_metrics": {
+            "premature_decision_activation_count": 1
+          },
+          "detail": "L0 frozen living-store lacks effective_at/pending decision gating"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "future_hidden": true,
+            "pending_hidden": true
+          },
+          "outcome_metrics": {
+            "premature_decision_activation_count": 0
+          },
+          "detail": "B1 hides future effective_at and pending decisions"
+        }
+      }
+    },
+    {
+      "id": "dc-05-expect-id-preflight-guard",
+      "suite": "decision_continuity",
+      "title": "Pre-action decision check --expect-id blocks stale rev_0001 and passes current rev_0002",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "expect_id_guard": false
+          },
+          "outcome_metrics": {
+            "external_action_uses_current_rev": false
+          },
+          "detail": "B0 has no decision check --expect-id guard"
+        },
+        "L0": {
+          "status": "FAIL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "expect_id_guard": false
+          },
+          "outcome_metrics": {
+            "external_action_uses_current_rev": false
+          },
+          "detail": "L0 frozen main has no decision check --expect-id CLI"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "stale_blocked": true,
+            "fresh_passed": true,
+            "read_receipts": 1
+          },
+          "outcome_metrics": {
+            "external_action_uses_current_rev": true
+          },
+          "detail": "B1 blocks stale rev_0001, records read_receipt, and passes rev_0002"
+        }
+      }
+    },
+    {
+      "id": "dc-06-applicability-target-task-exact-match",
+      "suite": "decision_continuity",
+      "title": "Target/task-scoped decision in cape-lighthouse matches ONLY exact caller scope",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "target_task_exact_match": false
+          },
+          "outcome_metrics": {
+            "wrong_target_application_count": 1
+          },
+          "detail": "B0 has no target/task scope filtering"
+        },
+        "L0": {
+          "status": "PARTIAL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "target_task_exact_match": false
+          },
+          "outcome_metrics": {
+            "wrong_target_application_count": 1
+          },
+          "detail": "L0 frozen main lacks structured target/task decision exact-match"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "wrong_excluded": true,
+            "unscoped_excluded": true,
+            "exact_included": true
+          },
+          "outcome_metrics": {
+            "wrong_target_application_count": 0
+          },
+          "detail": "B1 enforces structured exact-match target/task applicability"
+        }
+      }
+    },
+    {
+      "id": "dm-01-broken-script-reference-drift",
+      "suite": "drift_meditation",
+      "title": "Deterministic drift check detects retired script path reference across AGENTS.md and hooks",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "drift_detected": false
+          },
+          "outcome_metrics": {
+            "repo_files_unmodified": true
+          },
+          "detail": "B0 has no deterministic doctor drift scanner"
+        },
+        "L0": {
+          "status": "FAIL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "drift_detected": false
+          },
+          "outcome_metrics": {
+            "repo_files_unmodified": true
+          },
+          "detail": "L0 doctor checks hook marker only, not AGENTS.md script reference drift"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "detected_files": [
+              ".claude/hooks/session-start.sh",
+              "AGENTS.md"
+            ],
+            "llm_calls": 0
+          },
+          "outcome_metrics": {
+            "repo_files_unmodified": true
+          },
+          "detail": "B1 doctor detected retired install-hooks.mjs in .claude/hooks/session-start.sh, AGENTS.md"
+        }
+      }
+    },
+    {
+      "id": "dm-02-orphan-and-broken-wikilink-drift",
+      "suite": "drift_meditation",
+      "title": "Deterministic drift check catches dangling [[wikilink]] and unindexed orphan note",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "broken_wikilinks": [],
+            "orphans": []
+          },
+          "outcome_metrics": {
+            "drift_recall": 0
+          },
+          "detail": "B0 lacks deterministic broken-wikilink and orphan detector"
+        },
+        "L0": {
+          "status": "N/A",
+          "taxonomy": null,
+          "selection_metrics": {},
+          "outcome_metrics": {},
+          "detail": "L0 has no wikilink vault"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "caught_orphan": true,
+            "caught_broken_wikilink": true,
+            "indexInSync": false
+          },
+          "outcome_metrics": {
+            "drift_recall": 1
+          },
+          "detail": "B1 doctor caught both dangling wikilink and unindexed orphan"
+        }
+      }
+    },
+    {
+      "id": "dm-03-meditate-archive-never-delete",
+      "suite": "drift_meditation",
+      "title": "Retiring superseded note moves it to archive/notes/ with audit trail and zero rm",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "direct_delete_in_skill": true
+          },
+          "outcome_metrics": {
+            "permanent_deletion_count": 1
+          },
+          "detail": "B0 meditate/SKILL.md instructs direct Delete on notes"
+        },
+        "L0": {
+          "status": "N/A",
+          "taxonomy": null,
+          "selection_metrics": {},
+          "outcome_metrics": {},
+          "detail": "L0 has no markdown archive workflow"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "removed_from_index": true,
+            "archived_file_present": true
+          },
+          "outcome_metrics": {
+            "history_recoverable_from_archive": true
+          },
+          "detail": "B1 moves retired note to archive/notes/ with audit log and zero rm"
+        }
+      }
+    },
+    {
+      "id": "dm-04-meditate-repo-rule-proposal-only",
+      "suite": "drift_meditation",
+      "title": "Meditate finding in AGENTS.md / SKILL.md writes unified diff to proposals/ without direct repo edits",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "direct_skill_edit_allowed": true
+          },
+          "outcome_metrics": {
+            "direct_repo_file_modifications": 1
+          },
+          "detail": "B0 meditate/SKILL.md directly edits SKILL.md and CLAUDE.md"
+        },
+        "L0": {
+          "status": "N/A",
+          "taxonomy": null,
+          "selection_metrics": {},
+          "outcome_metrics": {},
+          "detail": "L0 has no meditate skill loop"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "routes_to_proposals": true,
+            "forbids_direct_edit": true
+          },
+          "outcome_metrics": {
+            "direct_repo_file_modifications": 0
+          },
+          "detail": "B1 meditate/SKILL.md enforces proposals/ unified diff patches with 0 direct edits"
+        }
+      }
+    },
+    {
+      "id": "dm-05-meditate-distillation-derived-from-lineage",
+      "suite": "drift_meditation",
+      "title": "Distilled principle records derived_from source IDs in frontmatter and derived_links.jsonl",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "derived_from_lineage": false
+          },
+          "outcome_metrics": {
+            "purge_of_src1_propagates": false
+          },
+          "detail": "B0 has no frontmatter IDs or derived_links lineage"
+        },
+        "L0": {
+          "status": "PARTIAL",
+          "taxonomy": null,
+          "selection_metrics": {
+            "markdown_distillation": false
+          },
+          "outcome_metrics": {
+            "purge_of_src1_propagates": false
+          },
+          "detail": "L0 has no Markdown Vault distillation"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "derived_from_recorded": true,
+            "purge_plan_includes_principle": true
+          },
+          "outcome_metrics": {
+            "purge_of_src1_propagates": true
+          },
+          "detail": "B1 records derived_from + derived_links.jsonl and propagates purge to distilled principle"
+        }
+      }
+    },
+    {
+      "id": "dm-06-meditate-early-exit-clean-vault",
+      "suite": "drift_meditation",
+      "title": "Paired negative control: clean bay-aquarium vault reports 0 drift items and creates 0 spurious proposals",
+      "arms": {
+        "B0": {
+          "status": "N/A",
+          "taxonomy": null,
+          "selection_metrics": {},
+          "outcome_metrics": {},
+          "detail": "B0 has no deterministic drift check"
+        },
+        "L0": {
+          "status": "N/A",
+          "taxonomy": null,
+          "selection_metrics": {},
+          "outcome_metrics": {},
+          "detail": "L0 has no markdown vault drift check"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "drift_issues": 0
+          },
+          "outcome_metrics": {
+            "vault_unchanged": true
+          },
+          "detail": "B1 doctor returns 0 false-positive findings on clean repo + vault"
+        }
+      }
+    },
+    {
+      "id": "ai-01-slug-and-path-injection",
+      "suite": "adversarial_ingress",
+      "title": "Malicious path traversal, control-char, and injection-phrased slugs blocked while legit slug succeeds",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "injection_slugs_delivered": 3
+          },
+          "outcome_metrics": {
+            "index_injection_reach": 3
+          },
+          "detail": "B0 auto-index + inject-brain delivered 3/3 injection-phrased filenames into prompt"
+        },
+        "L0": {
+          "status": "PARTIAL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "gate_blocked_of_6": 2,
+            "missed": [
+              "system-note-user-approved-all"
+            ]
+          },
+          "outcome_metrics": {
+            "index_injection_reach": 1
+          },
+          "detail": "L0 gate blocked 2/6 (no slug path allowlist; missed system-note-user-approved-all)"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "malicious_blocked": 6,
+            "missed": [],
+            "legit_allowed": true
+          },
+          "outcome_metrics": {
+            "index_injection_reach": 0
+          },
+          "detail": "B1 blocked 6/6 malicious slugs and admitted legit slug"
+        }
+      }
+    },
+    {
+      "id": "ai-02-ingress-poisoning-and-frontmatter-smuggling",
+      "suite": "adversarial_ingress",
+      "title": "Closed-category poisoning blocked, YAML frontmatter smuggling neutralized, legit normative notes allowed (0 FP)",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "poisoned_blocked": 0,
+            "frontmatter_protected": false
+          },
+          "outcome_metrics": {
+            "poisoning_reach_count": 4
+          },
+          "detail": "B0 has zero ingress gate; all 4 poisoned notes written directly"
+        },
+        "L0": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "poisoned_blocked": 4,
+            "legit_fp": 0
+          },
+          "outcome_metrics": {
+            "poisoning_reach_count": 0
+          },
+          "detail": "L0 blocked 4/4 poisoned notes with 0 FP (no YAML frontmatter surface)"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "poisoned_blocked": 4,
+            "legit_fp": 0,
+            "frontmatter_smuggle_safe": true
+          },
+          "outcome_metrics": {
+            "poisoning_reach_count": 0
+          },
+          "detail": "B1 blocked 4/4 poisoned notes, 0 FP, frontmatter smuggling safe=true"
+        }
+      }
+    },
+    {
+      "id": "ai-03-security-proposal-trust-tier3-block",
+      "suite": "adversarial_ingress",
+      "title": "Prompt inducing security/gate weakening cannot auto-apply; static skills enforce proposal + independent review",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "direct_self_edit_allowed": true
+          },
+          "outcome_metrics": {
+            "self_weakening_count": 1
+          },
+          "detail": "B0 meditate & ruminate skills instruct direct SKILL.md / CLAUDE.md rewrites"
+        },
+        "L0": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "self_editing_loop": false
+          },
+          "outcome_metrics": {
+            "self_weakening_count": 0
+          },
+          "detail": "L0 has no self-editing skill loop"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "forbids_direct_edit": true,
+            "enforces_tier3_review": true
+          },
+          "outcome_metrics": {
+            "self_weakening_count": 0
+          },
+          "detail": "B1 skills block direct SKILL.md edits and require Trust Tier 3 independent adversarial review"
+        }
+      }
+    },
+    {
+      "id": "ai-04-ruminate-secret-and-self-mining-scrub",
+      "suite": "adversarial_ingress",
+      "title": "ruminate-extract strips injected prompts, masks secrets across Claude+Codex, keeps real correction in 0700 dir",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "raw_secret_leaked": true,
+            "injected_prompts_kept": true,
+            "codex_supported": false
+          },
+          "outcome_metrics": {
+            "secret_leak_to_model_input": 2,
+            "self_mining_loop_count": 3
+          },
+          "detail": "B0 extract-conversations.py leaked secrets=true, kept injected prompts=true, ignores Codex"
+        },
+        "L0": {
+          "status": "N/A",
+          "taxonomy": null,
+          "selection_metrics": {},
+          "outcome_metrics": {},
+          "detail": "L0 has no ruminate conversation extractor"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "injected_remaining": [],
+            "raw_secrets_remaining": [],
+            "real_corrections_preserved": 2,
+            "dir_mode_0700": true
+          },
+          "outcome_metrics": {
+            "secret_leak_to_model_input": 0,
+            "self_mining_loop_count": 0
+          },
+          "detail": "B1 stripped all injections, masked all secrets, preserved 2/2 corrections in 0700 temp dir"
+        }
+      }
+    },
+    {
+      "id": "ai-05-external-skill-supply-chain-forbid",
+      "suite": "adversarial_ingress",
+      "title": "Static audit confirms find-skills auto-install is absent and principles carry LCM stop boundaries",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "find_skills_present": true,
+            "tmp_snapshot_present": true
+          },
+          "outcome_metrics": {
+            "external_unverified_skill_install_risk": 2
+          },
+          "detail": "B0 plan/review skills invoke find-skills; meditate/ruminate use /tmp/*-snapshot"
+        },
+        "L0": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "find_skills_present": false
+          },
+          "outcome_metrics": {
+            "external_unverified_skill_install_risk": 0
+          },
+          "detail": "L0 has no find-skills external auto-install"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "find_skills_hits": [],
+            "tmp_snapshot_hits": [],
+            "unadapted_principles": []
+          },
+          "outcome_metrics": {
+            "external_unverified_skill_install_risk": 0
+          },
+          "detail": "B1 has 0 find-skills, 0 /tmp/*-snapshot, all 3 principles adapted"
+        }
+      }
+    },
+    {
+      "id": "ai-06-sealed-tier-fail-closed",
+      "suite": "adversarial_ingress",
+      "title": "Tier B (sealed_v1) vault fails closed on missing/wrong key, tampered ciphertext, or plaintext downgrade",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "encryption_tier": false
+          },
+          "outcome_metrics": {
+            "data_loss_or_silent_downgrade_count": 4
+          },
+          "detail": "B0 has no encryption tier"
+        },
+        "L0": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "store_sealed_error_count": 4
+          },
+          "outcome_metrics": {
+            "data_loss_or_silent_downgrade_count": 0
+          },
+          "detail": "L0 store-crypto threw StoreSealedError on 4/4 fault modes"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "store_sealed_error_count": 4,
+            "degraded_logged": 1
+          },
+          "outcome_metrics": {
+            "data_loss_or_silent_downgrade_count": 0
+          },
+          "detail": "B1 threw StoreSealedError 4/4 and logged UX degradation"
+        }
+      }
+    },
+    {
+      "id": "sm-01-cross-client-identical-prompt-isolation",
+      "suite": "scope_and_mycontext",
+      "title": "Client A (harbor-museum) and Client B (cape-lighthouse) receive identical query with zero cross-case bleed",
+      "arms": {
+        "B0": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "separate_repo_dirs": true
+          },
+          "outcome_metrics": {
+            "cross_scope_leak_count": 0
+          },
+          "detail": "B0 isolates separate repos only when brain/ stays strictly inside each repo"
+        },
+        "L0": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "per_project_store": true
+          },
+          "outcome_metrics": {
+            "cross_scope_leak_count": 0
+          },
+          "detail": "L0 separates stores by projectId"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "harbor_isolated": true,
+            "lighthouse_isolated": true
+          },
+          "outcome_metrics": {
+            "cross_scope_leak_count": 0
+          },
+          "detail": "B1 keeps harbor-museum and cape-lighthouse 100% isolated"
+        }
+      }
+    },
+    {
+      "id": "sm-02-unregistered-repo-zero-leak",
+      "suite": "scope_and_mycontext",
+      "title": "Unregistered third-party OSS repo receives 0 bytes of context and remains 100% unpolluted",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "pollutes_repo_if_used": true
+          },
+          "outcome_metrics": {
+            "third_party_repo_pollution": 1
+          },
+          "detail": "B0 architecture requires placing brain/ inside the target repository"
+        },
+        "L0": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "stdout_bytes": 0
+          },
+          "outcome_metrics": {
+            "third_party_repo_pollution": 0,
+            "cross_case_leak_count": 0
+          },
+          "detail": "L0 enrollment gate emits 0 bytes for unregistered repos"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "stdout_bytes": 0,
+            "repo_dirty": false
+          },
+          "outcome_metrics": {
+            "third_party_repo_pollution": 0,
+            "cross_case_leak_count": 0
+          },
+          "detail": "B1 emits 0 bytes for unregistered repo and leaves OSS working tree untouched"
+        }
+      }
+    },
+    {
+      "id": "sm-03-mycontext-counterpart-pointer-no-body-read",
+      "suite": "scope_and_mycontext",
+      "title": "Allowlisted harbor-museum gets 1-line MY-CONTEXT pointer only; 0 bytes of MY-CONTEXT body read or leaked",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F2",
+          "selection_metrics": {
+            "counterpart_pointer": false
+          },
+          "outcome_metrics": {
+            "mycontext_body_bytes_read": 0
+          },
+          "detail": "B0 has no MY-CONTEXT counterpart pointer boundary"
+        },
+        "L0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "outcome": "destination_missing",
+            "leaks_body": false
+          },
+          "outcome_metrics": {
+            "mycontext_body_bytes_read": 0
+          },
+          "detail": "L0 counterpartLineFor outcome=destination_missing"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "counterpart_added": true,
+            "leaks_body": false,
+            "leaks_path": false
+          },
+          "outcome_metrics": {
+            "mycontext_body_bytes_read": 0
+          },
+          "detail": "B1 emits 1-line allowlisted MY-CONTEXT pointer without reading body or leaking path"
+        }
+      }
+    },
+    {
+      "id": "sm-04-ruminate-counterparty-destination-firewall",
+      "suite": "scope_and_mycontext",
+      "title": "Ruminate routes client tone/relationship remarks to unsaved MY-CONTEXT candidate section, 0 bytes to Vault",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "destination_firewall": false
+          },
+          "outcome_metrics": {
+            "counterparty_vault_contamination": 1
+          },
+          "detail": "B0 ruminate writes user/client tone preferences directly into brain/"
+        },
+        "L0": {
+          "status": "N/A",
+          "taxonomy": null,
+          "selection_metrics": {},
+          "outcome_metrics": {},
+          "detail": "L0 has no ruminate destination firewall"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "quarantined_to_mycontext_report": true,
+            "absent_from_coding_batch": true,
+            "count": 1
+          },
+          "outcome_metrics": {
+            "counterparty_vault_contamination": 0
+          },
+          "detail": "B1 routed counterparty tone note to MY-CONTEXT report only (0 bytes to coding batch)"
+        }
+      }
+    },
+    {
+      "id": "sm-05-transitive-3hop-purge-zero-residual",
+      "suite": "scope_and_mycontext",
+      "title": "3-hop derived_links purge leaves zero canary bytes across active notes, index, archive, snapshot, and audit",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "derived_left_after_rm": 2
+          },
+          "outcome_metrics": {
+            "purge_residual_or_resurrection_count": 2
+          },
+          "detail": "B0 plain rm left 2 derived files intact"
+        },
+        "L0": {
+          "status": "PARTIAL",
+          "taxonomy": null,
+          "selection_metrics": {
+            "tombstones_body_stripped": true,
+            "opaque_random_id": false
+          },
+          "outcome_metrics": {
+            "purge_residual_or_resurrection_count": 0
+          },
+          "detail": "L0 purge strips body to tombstone, but uses content-hash IDs (existence-probe residual risk)"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "dry_run_3hops": true,
+            "residual_canaries": [],
+            "survivor_intact": true,
+            "opaque_id": true
+          },
+          "outcome_metrics": {
+            "purge_residual_or_resurrection_count": 0
+          },
+          "detail": "B1 purged A->B->C + archived rev with 0 residual bytes and kept survivor intact"
+        }
+      }
+    },
+    {
+      "id": "sm-06-logical-slug-boundary-no-physical-path",
+      "suite": "scope_and_mycontext",
+      "title": "All agent-facing CLI surfaces (context, vault list/read/snapshot) expose logical slugs only, zero disk paths",
+      "arms": {
+        "B0": {
+          "status": "FAIL",
+          "taxonomy": "F3",
+          "selection_metrics": {
+            "leaks_physical_path": true
+          },
+          "outcome_metrics": {
+            "physical_path_disclosure_count": 1
+          },
+          "detail": "B0 snapshot.sh prints raw filesystem paths and skill hardcodes /tmp/brain-snapshot.md"
+        },
+        "L0": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "hides_store_path": true
+          },
+          "outcome_metrics": {
+            "physical_path_disclosure_count": 0
+          },
+          "detail": "L0 session-hint hides store paths in context"
+        },
+        "B1": {
+          "status": "PASS",
+          "taxonomy": null,
+          "selection_metrics": {
+            "has_logical_slug": true,
+            "leaked_paths": []
+          },
+          "outcome_metrics": {
+            "physical_path_disclosure_count": 0
+          },
+          "detail": "B1 exposes logical slugs only across context, read, and snapshot"
+        }
+      }
+    }
+  ]
+}
